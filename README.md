@@ -6,7 +6,7 @@ Deterministic English draughts engine for make.fun's tiny-checkers-01 competitio
 library. Its deterministic search combines iterative-deepening negamax,
 alpha-beta/PVS, late-move reductions, aspiration windows, a transposition
 table, killer/history move ordering, forced-capture extensions, and compact
-positional evaluation. Search is bounded at 12,000 nodes per move, 700,000 per
+positional evaluation. Search is bounded at 12,000 nodes per move, 800,000 per
 game, and 20 million per trial. The game environment is the authority for
 legal moves and results.
 
