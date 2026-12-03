@@ -19,6 +19,10 @@ the 40-ply no-capture count runs up, so the engine forces captures when ahead.
 Search is bounded by node counts only (18,000 a move, 1.4 million a game,
 24 million a trial), so a replay plays the same moves.
 
+Local results with the kit's env (house engines, practice instances): trial-0
+1468 Elo, trial-1 1536 Elo; 62.5% (39W 72D 9L) over 120 games against
+nodes-125k at the deployed budget.
+
 The committed entrypoint is packed with the official `makefun compress`
 command. The readable development source and benchmark records are kept in the
 workspace research folder, outside the committed size-limited repository.
