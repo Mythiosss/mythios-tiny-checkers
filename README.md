@@ -8,12 +8,16 @@ Deterministic English draughts engine for [make.fun's tiny-checkers-01
 competition](https://make.fun/bounty/tiny-checkers-01-run-20261201).
 
 `main.py` is the complete Python 3.13 entrypoint and uses only the standard
-library. Its deterministic search combines iterative-deepening negamax,
-alpha-beta/PVS, late-move reductions, aspiration windows, a transposition
-table, killer/history move ordering, forced-capture extensions, and compact
-positional evaluation. Search is bounded at 12,000 nodes per move, 800,000 per
-game, and 20 million per trial. The game environment is the authority for
-legal moves and results.
+library. It plays on 36-bit ghost-square bitboards, generating child positions
+directly (no make/unmake). Search: iterative-deepening negamax with PVS,
+late-move reductions, a transposition table kept across a game's moves,
+killer/history ordering and forced-capture extension. Evaluation: a small
+two-tower network (linear piece-square tower plus 8 clipped-ReLU hidden units,
+side-to-move view) trained on our own self-play games, quantised to 7 bits and
+evaluated with SWAR big-integer table lookups. The eval fades toward a draw as
+the 40-ply no-capture count runs up, so the engine forces captures when ahead.
+Search is bounded by node counts only (18,000 a move, 1.4 million a game,
+24 million a trial), so a replay plays the same moves.
 
 The committed entrypoint is packed with the official `makefun compress`
 command. The readable development source and benchmark records are kept in the
