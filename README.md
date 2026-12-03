@@ -16,8 +16,9 @@ two-tower network (linear piece-square tower plus 8 clipped-ReLU hidden units,
 side-to-move view) trained on our own self-play games, quantised to 7 bits and
 evaluated with SWAR big-integer table lookups. The eval fades toward a draw as
 the 40-ply no-capture count runs up, so the engine forces captures when ahead.
-Search is bounded by node counts only (18,000 a move, 1.4 million a game,
-24 million a trial), so a replay plays the same moves.
+Search is bounded by node counts only (18,000 a move, 1.3 million a game,
+21 million a trial, sized for a grader about twice as slow as our machine),
+so a replay plays the same moves.
 
 Local results with the kit's env (house engines, practice instances): trial-0
 1468 Elo, trial-1 1536 Elo; 62.5% (39W 72D 9L) over 120 games against
